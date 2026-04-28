@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title><%= title %></title></head>
+<body class="bg-gray-100">
+<div class="flex min-h-screen">
+  <%- include('../layouts/sidebar') %>
+  <div class="flex-1 flex flex-col">
+    <%- include('../layouts/header') %>
+    <main class="p-6 flex-1">
+      <h2 class="text-2xl font-bold mb-4"><%= title %></h2>
+      <form method="POST" action="<%= user ? '/users/' + user.id + '/edit' : '/users' %>" class="bg-white p-6 rounded shadow max-w-md">
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-1">Username</label>
+          <input type="text" name="username" value="<%= user ? user.username : '' %>" required class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <% if (!user) { %>
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="text" name="password" required class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <% } %>
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-1">Role</label>
+          <select name="role_id" class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <% roles.forEach(r => { %>
+            <option value="<%= r.id %>" <%= user && user.role_id == r.id ? 'selected' : '' %>><%= r.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Simpan</button>
+          <a href="/users" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Batal</a>
+        </div>
+      </form>
+    </main>
+    <%- include('../layouts/footer') %>
+  </div>
+</div>
+</body></html>
